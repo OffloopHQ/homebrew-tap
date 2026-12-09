@@ -33,7 +33,7 @@ cask "agents" do
 
   binary "agents"
 
-  postflight_steps do
+  preflight_steps do
     on_macos do
       run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{staged_path}}/agents"]
     end
